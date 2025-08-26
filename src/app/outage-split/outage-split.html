@@ -1,0 +1,48 @@
+<div class="container">
+  <h2>Hourly Outages</h2>
+
+  <div class="row">
+    <div class="col">
+      <label>Site ID:</label>
+      <input type="text" [(ngModel)]="site" placeholder="Enter Site ID" (input)="onInputChange()"/>
+    </div>
+    <div class="col">
+      <label>Date from:</label>
+      <input type="date" [(ngModel)]="dateFrom" (change)="onInputChange()"/>
+    </div>
+    <div class="col">
+      <label>Date to:</label>
+      <input type="date" [(ngModel)]="dateTo" (change)="onInputChange()"/>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:10px;">
+    <div class="col">
+      <label>&nbsp;</label>
+      <app-export [data]="hourlyData"></app-export>
+    </div>
+    <div class="col">
+      <label>Time from:</label>
+      <input type="time" [(ngModel)]="timeFrom" (change)="onInputChange()"/>
+    </div>
+    <div class="col">
+      <label>Time to:</label>
+      <input type="time" [(ngModel)]="timeTo" (change)="onInputChange()"/>
+    </div>
+  </div>
+
+  <table *ngIf="hourlyData.length" border="1" class="hourly-table">
+    <tr>
+      <th>No</th>
+      <th>Site</th>
+      <th>Date</th>
+      <th>Hour</th>
+    </tr>
+    <tr *ngFor="let h of hourlyData">
+      <td>{{ h.no }}</td>
+      <td>{{ h.site }}</td>
+      <td style="text-align:center">{{ h.date | date:'dd/MM/yyyy' }}</td>
+      <td style="text-align:center">{{ h.hour | date:'HH:mm' }}</td>
+    </tr>
+  </table>
+</div>

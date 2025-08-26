@@ -1,12 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { OutageSplitComponent } from './outage-split/outage-split';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [OutageSplitComponent],
+  template: `<app-outage-split></app-outage-split>`
 })
-export class App {
-  protected readonly title = signal('outageDashboard');
-}
+export class App {}
